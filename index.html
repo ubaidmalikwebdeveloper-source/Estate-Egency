@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeEstate | Find Your Dream Property</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #0a0b0e;
+            color: #e2e8f0;
+        }
+        .luxury-gradient {
+            background: linear-gradient(135deg, rgba(20,22,27,0.95) 0%, rgba(10,11,14,0.98) 100%);
+        }
+        .text-gold {
+            color: #d4af37;
+        }
+        .bg-gold {
+            background-color: #d4af37;
+        }
+        .border-gold {
+            border-color: #d4af37;
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(10, 11, 14, 0.7), rgba(10, 11, 14, 0.8)), url('hero.jpeg');
+            background-size: cover;
+            background-position: center;
+        }
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .slider-img {
+            transition: opacity 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 px-6 md:px-12 flex justify-between items-center border-b border-white/5 bg-[#0a0b0e]/80 backdrop-blur-lg">
+        <a href="#" class="flex items-center space-x-3 text-2xl font-bold tracking-wider text-white">
+            <i class="fa-solid fa-crown text-gold"></i>
+            <span>LUXE<span class="text-gold">ESTATE</span></span>
+        </a>
+
+        <div class="hidden md:flex items-center space-x-10 text-sm tracking-wide font-medium uppercase text-gray-400">
+            <a href="#home" class="hover:text-gold transition-colors">Home</a>
+            <a href="#properties" class="hover:text-gold transition-colors">Properties</a>
+            <a href="#about" class="hover:text-gold transition-colors">About</a>
+            <a href="#testimonials" class="hover:text-gold transition-colors">Reviews</a>
+            <a href="#contact" class="hover:text-gold transition-colors">Contact</a>
+        </div>
+
+        <div class="hidden md:flex items-center space-x-6">
+            <button onclick="toggleSearchModal()" class="text-gray-400 hover:text-gold cursor-pointer transition-colors text-lg">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+            <a href="#contact" class="bg-gold text-black px-6 py-2.5 text-xs tracking-wider font-semibold uppercase hover:bg-white transition-all duration-300">
+                List Property
+            </a>
+        </div>
+
+        <button onclick="toggleMobileMenu()" class="md:hidden text-white text-xl focus:outline-none">
+            <i id="menu-icon" class="fa-solid fa-bars"></i>
+        </button>
+    </nav>
+
+    <div id="mobile-menu" class="hidden md:hidden fixed inset-0 z-40 bg-[#0a0b0e] pt-28 px-6 flex flex-col space-y-6 text-xl tracking-wide font-medium uppercase text-gray-400">
+        <a href="#home" onclick="toggleMobileMenu()" class="hover:text-gold transition-colors">Home</a>
+        <a href="#properties" onclick="toggleMobileMenu()" class="hover:text-gold transition-colors">Properties</a>
+        <a href="#about" onclick="toggleMobileMenu()" class="hover:text-gold transition-colors">About</a>
+        <a href="#testimonials" onclick="toggleMobileMenu()" class="hover:text-gold transition-colors">Reviews</a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="hover:text-gold transition-colors">Contact</a>
+        <a href="#contact" onclick="toggleMobileMenu()" class="bg-gold text-black px-6 py-3 text-center text-sm font-semibold uppercase hover:bg-white transition-all">
+            List Property
+        </a>
+    </div>
+
+    <section id="home" class="hero-bg min-h-screen flex items-center justify-center text-center px-6 pt-20">
+        <div class="max-w-4xl mx-auto flex flex-col items-center">
+            <span class="text-gold text-sm uppercase tracking-widest mb-4"><i class="fa-regular fa-star mr-2"></i> Premium Real Estate</span>
+            <h1 class="text-4xl md:text-6xl font-bold text-white leading-tight md:leading-[1.15] mb-6">
+                Find Your Dream <span class="text-gold">Property</span> <br>In The Heart Of Luxury.
+            </h1>
+            <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-10">
+                Discover a curated collection of the most exclusive penthouses, modern villas, and elegant mansions across the globe.
+            </p>
+
+            <div class="w-full max-w-4xl glassmorphism p-4 md:p-6 rounded-2xl flex flex-col md:flex-row items-center gap-4">
+                <div class="w-full md:w-1/3 flex items-center bg-zinc-950/40 border border-white/5 rounded-xl px-4 py-3">
+                    <i class="fa-solid fa-location-dot text-gold mr-3"></i>
+                    <select id="filterLocation" class="w-full bg-transparent focus:outline-none text-gray-300 text-sm">
+                        <option value="all">All Locations</option>
+                        <option value="Dubai">Dubai, UAE</option>
+                        <option value="New York">New York, USA</option>
+                        <option value="London">London, UK</option>
+                    </select>
+                </div>
+
+                <div class="w-full md:w-1/3 flex items-center bg-zinc-950/40 border border-white/5 rounded-xl px-4 py-3">
+                    <i class="fa-solid fa-dollar-sign text-gold mr-3"></i>
+                    <select id="filterPrice" class="w-full bg-transparent focus:outline-none text-gray-300 text-sm">
+                        <option value="all">Any Price Range</option>
+                        <option value="1-3">1M - 3M</option>
+                        <option value="3-5">3M - 5M</option>
+                        <option value="5+">5M+</option>
+                    </select>
+                </div>
+
+                <div class="w-full md:w-1/3 flex items-center bg-zinc-950/40 border border-white/5 rounded-xl px-4 py-3">
+                    <i class="fa-solid fa-home text-gold mr-3"></i>
+                    <select id="filterType" class="w-full bg-transparent focus:outline-none text-gray-300 text-sm">
+                        <option value="all">Property Type</option>
+                        <option value="Villa">Villas</option>
+                        <option value="Penthouse">Penthouses</option>
+                        <option value="Apartment">Apartments</option>
+                    </select>
+                </div>
+
+                <button onclick="filterProperties()" class="w-full md:w-auto bg-gold text-black font-semibold text-sm uppercase px-8 py-3.5 rounded-xl hover:bg-white transition-all duration-300 whitespace-nowrap">
+                    Explore Properties
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="properties" class="py-24 px-6 md:px-12 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16">
+            <div>
+                <span class="text-gold text-sm tracking-widest uppercase">Our Listings</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-white mt-2">Featured & Luxury Properties</h2>
+            </div>
+            <p class="text-gray-500 mt-4 md:mt-0 text-sm tracking-wider">Showing <span class="text-gold" id="propertyCount">6</span> premium properties</p>
+        </div>
+
+        <div id="propertyGrid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            </div>
+    </section>
+
+    <section id="about" class="py-24 px-6 md:px-12 bg-[#0c0d12] border-t border-b border-white/5">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            <div class="relative h-[500px]">
+                <img src="b1.webp" alt="Luxury Interior" class="w-4/5 h-4/5 object-cover rounded-2xl shadow-2xl border border-white/5">
+                <img src="b2.jpg" alt="Modern Architecture" class="absolute bottom-0 right-0 w-3/5 h-3/5 object-cover rounded-2xl shadow-2xl border border-white/5">
+            </div>
+
+            <div>
+                <span class="text-gold text-sm uppercase tracking-widest">About LuxeEstate</span>
+                <h3 class="text-3xl md:text-4xl font-bold text-white mt-3 mb-6">Redefining Luxury Living and Investment.</h3>
+                <p class="text-gray-400 mb-8 leading-relaxed">
+                    LuxeEstate is a global luxury real estate firm specializing in the acquisition and marketing of extraordinary residential properties. We unite extraordinary homes with extraordinary lives, ensuring discretion and tailored service.
+                </p>
+
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="glassmorphism p-6 rounded-xl">
+                        <i class="fa-solid fa-shield-halved text-gold text-2xl mb-3"></i>
+                        <h4 class="text-white font-semibold mb-1">Total Security</h4>
+                        <p class="text-xs text-gray-500 leading-relaxed">Secure, end-to-end investment and transactions.</p>
+                    </div>
+                    <div class="glassmorphism p-6 rounded-xl">
+                        <i class="fa-solid fa-briefcase text-gold text-2xl mb-3"></i>
+                        <h4 class="text-white font-semibold mb-1">Expert Brokers</h4>
+                        <p class="text-xs text-gray-500 leading-relaxed">Global network of high-end realtors.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="propertyModal" class="hidden fixed inset-0 z-50 bg-[#0a0b0e]/95 backdrop-blur-md overflow-y-auto h-full w-full flex items-center justify-center p-6">
+        <div class="relative glassmorphism max-w-5xl w-full p-8 md:p-12 rounded-3xl border border-white/10 flex flex-col md:flex-row gap-10">
+            <button onclick="toggleModal()" class="absolute top-6 right-6 text-gray-500 hover:text-gold transition-colors text-2xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="w-full md:w-1/2 relative h-[350px] md:h-[500px]">
+                <div id="sliderImages" class="w-full h-full">
+                    </div>
+                <button onclick="prevImage()" class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black/50 hover:bg-gold hover:text-black transition-all p-3 rounded-full text-white"><i class="fa-solid fa-chevron-left"></i></button>
+                <button onclick="nextImage()" class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black/50 hover:bg-gold hover:text-black transition-all p-3 rounded-full text-white"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+
+            <div class="w-full md:w-1/2 flex flex-col justify-between">
+                <div>
+                    <span id="modalCategory" class="bg-gold/10 text-gold px-3 py-1 text-xs tracking-wider rounded">Featured</span>
+                    <h2 id="modalTitle" class="text-3xl font-bold text-white mt-4 mb-2">Modern Estate</h2>
+                    <p id="modalLocation" class="text-gray-400 text-sm mb-6"><i class="fa-solid fa-location-dot text-gold mr-2"></i>Location, State</p>
+                    <div class="flex gap-6 mb-6 text-sm text-gray-400 border-b border-white/5 pb-6">
+                        <div><i class="fa-solid fa-bed text-gold mr-2"></i> <span id="modalBeds">4</span> Beds</div>
+                        <div><i class="fa-solid fa-bath text-gold mr-2"></i> <span id="modalBaths">5</span> Baths</div>
+                        <div><i class="fa-solid fa-expand text-gold mr-2"></i> <span id="modalArea">4500</span> Sqft</div>
+                    </div>
+                    <p id="modalDescription" class="text-gray-300 text-sm leading-relaxed mb-6">
+                        Description will go here...
+                    </p>
+                </div>
+
+                <div>
+                    <div class="mb-6">
+                        <span class="text-gray-500 text-xs uppercase tracking-wider block mb-1">Asking Price</span>
+                        <h3 id="modalPrice" class="text-4xl font-bold text-gold">$4,500,000</h3>
+                    </div>
+                    <button onclick="contactAgent()" class="w-full bg-gold text-black font-semibold text-sm uppercase py-4 rounded-xl hover:bg-white transition-all duration-300">
+                        Contact Agent
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="testimonials" class="py-24 px-6 md:px-12 max-w-7xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-gold text-sm tracking-widest uppercase">Testimonials</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-white mt-3 mb-4">What Our Clients Say</h2>
+            <p class="text-gray-400 text-sm">We take pride in building luxury client relationships across the globe.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="glassmorphism p-8 rounded-2xl">
+                <div class="flex items-center gap-4 mb-6">
+                    <img src="client1.jpeg" alt="Client" class="w-12 h-12 rounded-full object-cover border border-gold">
+                    <div>
+                        <h4 class="text-white font-semibold text-sm">Sophia Martinez</h4>
+                        <p class="text-gold text-xs">Investor, USA</p>
+                    </div>
+                </div>
+                <p class="text-gray-400 text-sm italic leading-relaxed">
+                    "LuxeEstate helped me secure a beautiful penthouse in Dubai. The entire experience was seamless and highly professional. Truly world-class agents!"
+                </p>
+                <div class="text-gold mt-6 text-xs">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+            </div>
+            <div class="glassmorphism p-8 rounded-2xl">
+                <div class="flex items-center gap-4 mb-6">
+                    <img src="client2.jpeg" alt="Client" class="w-12 h-12 rounded-full object-cover border border-gold">
+                    <div>
+                        <h4 class="text-white font-semibold text-sm">Alexander Bennett</h4>
+                        <p class="text-gold text-xs">CEO, UK</p>
+                    </div>
+                </div>
+                <p class="text-gray-400 text-sm italic leading-relaxed">
+                    "The property portfolio they presented was absolutely breathtaking. I finalized my London villa in just two days. Exceptional market knowledge and speed."
+                </p>
+                <div class="text-gold mt-6 text-xs">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+            </div>
+            <div class="glassmorphism p-8 rounded-2xl">
+                <div class="flex items-center gap-4 mb-6">
+                    <img src="client3.jpeg" alt="Client" class="w-12 h-12 rounded-full object-cover border border-gold">
+                    <div>
+                        <h4 class="text-white font-semibold text-sm">Elena Rostova</h4>
+                        <p class="text-gold text-xs">Entrepreneur, UAE</p>
+                    </div>
+                </div>
+                <p class="text-gray-400 text-sm italic leading-relaxed">
+                    "Transparency and luxury are rarely combined, but LuxeEstate achieves this perfectly. Outstanding service, beautiful property choices."
+                </p>
+                <div class="text-gold mt-6 text-xs">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 px-6 md:px-12 border-t border-white/5 bg-[#08090d]">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16">
+            <div>
+                <span class="text-gold text-sm tracking-widest uppercase">Contact Us</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-white mt-3 mb-6">Let's Discuss Your Real Estate Portfolio</h2>
+                <p class="text-gray-400 mb-8 text-sm leading-relaxed">
+                    Reach out for a personalized consultation or inquiries regarding property viewings. Our high-profile realtors are available around the clock.
+                </p>
+
+                <div class="space-y-6 text-gray-300 text-sm">
+                    <div>
+                        <i class="fa-solid fa-phone text-gold mr-3"></i>
+                        <span>+1 (555) 234-5678</span>
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-envelope text-gold mr-3"></i>
+                        <span>inquire@luxeestate.com</span>
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-location-dot text-gold mr-3"></i>
+                        <span>456 Grand Avenue, Suite 100, New York, USA</span>
+                    </div>
+                </div>
+
+                <div class="mt-10 h-[200px] rounded-2xl overflow-hidden border border-white/5 opacity-60 filter grayscale">
+                    <iframe width="100%" height="100%" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" src="https://maps.google.com/maps?width=100%25&amp;height=100%25&amp;hl=en&amp;q=New%20York+(Real%20Estate%20Agency)&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"></iframe>
+                </div>
+            </div>
+
+            <form onsubmit="handleFormSubmit(event)" class="glassmorphism p-8 md:p-10 rounded-3xl border border-white/10 flex flex-col gap-6">
+                <h3 class="text-xl font-bold text-white mb-2">Send an Inquiry</h3>
+
+                <div>
+                    <label class="block text-gray-400 text-xs uppercase tracking-wider mb-2" for="name">Your Name</label>
+                    <input type="text" id="name" required class="w-full bg-[#0a0b0e] border border-white/5 rounded-xl px-4 py-3 text-sm text-gray-300 focus:border-gold focus:outline-none transition-colors" placeholder="Alexander Hamilton">
+                </div>
+
+                <div>
+                    <label class="block text-gray-400 text-xs uppercase tracking-wider mb-2" for="email">Your Email</label>
+                    <input type="email" id="email" required class="w-full bg-[#0a0b0e] border border-white/5 rounded-xl px-4 py-3 text-sm text-gray-300 focus:border-gold focus:outline-none transition-colors" placeholder="alexander@domain.com">
+                </div>
+
+                <div>
+                    <label class="block text-gray-400 text-xs uppercase tracking-wider mb-2" for="message">Message</label>
+                    <textarea id="message" rows="4" required class="w-full bg-[#0a0b0e] border border-white/5 rounded-xl px-4 py-3 text-sm text-gray-300 focus:border-gold focus:outline-none transition-colors" placeholder="Please contact me regarding property..."></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-gold text-black font-semibold uppercase tracking-wider text-xs py-4 rounded-xl hover:bg-white transition-all duration-300 mt-2">
+                    Submit Inquiry
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="py-12 px-6 md:px-12 text-center md:flex justify-between items-center border-t border-white/5 max-w-7xl mx-auto text-xs text-gray-500">
+        <div class="mb-4 md:mb-0 flex justify-center items-center gap-2">
+            <i class="fa-solid fa-crown text-gold"></i>
+            <span>&copy; 2026 LuxeEstate. All rights reserved.</span>
+        </div>
+        
+        <div class="flex justify-center gap-6 text-gray-400 text-sm">
+            <a href="#" class="hover:text-gold transition-colors"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="hover:text-gold transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="#" class="hover:text-gold transition-colors"><i class="fa-brands fa-twitter"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        // Realistic Dummy Property Data
+        const properties = [
+            {
+                id: 1,
+                title: "Palatial Villa in Palm Jumeirah",
+                location: "Dubai",
+                price: 12500000,
+                category: "Featured",
+                type: "Villa",
+                beds: 6,
+                baths: 7,
+                area: 12500,
+                description: "This masterpiece is a rare gem offering unparalleled views of the Arabian Gulf. Includes a private infinity pool, massive living spaces, and bespoke interior design.",
+                images: [
+                    "card1.jpeg",
+                    "card1.jpeg"
+                ]
+            },
+            {
+                id: 2,
+                title: "Mid-Century Modern Penthouse",
+                location: "New York",
+                price: 4800000,
+                category: "New",
+                type: "Penthouse",
+                beds: 4,
+                baths: 4.5,
+                area: 4800,
+                description: "Breathtakingly elevated above Central Park. Designed for luxury living, this residence features floor-to-ceiling glass walls, a designer kitchen, and a private lift.",
+                images: [
+                    "card2.jpeg",
+                    "card2.jpeg"
+                ]
+            },
+            {
+                id: 3,
+                title: "Contemporary Hillside Retreat",
+                location: "London",
+                price: 3200000,
+                category: "Featured",
+                type: "Villa",
+                beds: 5,
+                baths: 5,
+                area: 6200,
+                description: "Embrace nature and luxury in this modern retreat located in the pristine green belt. Offers high ceilings and an advanced home automation system.",
+                images: [
+                    "card3.jpg",
+                    "card3.jpg"
+                ]
+            },
+            {
+                id: 4,
+                title: "Historic Townhouse Remodel",
+                location: "London",
+                price: 2100000,
+                category: "New",
+                type: "Apartment",
+                beds: 3,
+                baths: 2,
+                area: 2500,
+                description: "A meticulously restored townhouse blending historic elements with modern smart tech. Located in a high-profile neighborhood with easy access to city attractions.",
+                images: [
+                    "card4.jpeg",
+                      "card4.jpeg",
+                ]
+            },
+            {
+                id: 5,
+                title: "Marina Panoramic Duplex",
+                location: "Dubai",
+                price: 7200000,
+                category: "Featured",
+                type: "Penthouse",
+                beds: 4,
+                baths: 5,
+                area: 8900,
+                description: "Experience the pulse of the city with endless panoramic sea and skyline views. The residence boasts double-height ceilings and luxurious marble flooring throughout.",
+                images: [
+                   "cfive.jpg",
+                   "cfive.jpg",
+                ]
+            },
+            {
+                id: 6,
+                title: "Ultra-Lux Glass Front Estate",
+                location: "New York",
+                price: 5500000,
+                category: "Standard",
+                type: "Villa",
+                beds: 4,
+                baths: 4,
+                area: 5200,
+                description: "A sanctuary of style, offering seamless indoor-outdoor transition, a customized infinity pool, and high-end security system.",
+                images: [
+                      "csix.jpeg",
+                   "csix.jpeg",
+                ]
+            }
+        ];
+
+        let currentProperty = {};
+        let currentImageIndex = 0;
+
+        // Render properties
+        function renderProperties(propertiesToRender) {
+            const grid = document.getElementById("propertyGrid");
+            grid.innerHTML = "";
+            document.getElementById("propertyCount").textContent = propertiesToRender.length;
+
+            propertiesToRender.forEach(property => {
+                const card = document.createElement("div");
+                card.className = "glassmorphism rounded-2xl overflow-hidden group hover:-translate-y-2 transition-all duration-300 border border-white/5";
+
+                let badge = "";
+                if (property.category === "Featured") {
+                    badge = `<span class="absolute top-4 left-4 bg-gold text-black text-xs font-bold px-3 py-1 uppercase rounded">Featured</span>`;
+                } else if (property.category === "New") {
+                    badge = `<span class="absolute top-4 left-4 bg-white text-black text-xs font-bold px-3 py-1 uppercase rounded">New</span>`;
+                }
+
+                card.innerHTML = `
+                    <div class="relative h-[240px] overflow-hidden">
+                        ${badge}
+                        <img src="${property.images[0]}" alt="${property.title}" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs tracking-wider text-gold font-medium uppercase">${property.type}</span>
+                            <span class="text-xs text-gray-400"><i class="fa-solid fa-location-dot text-gold mr-1"></i> ${property.location}</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2 truncate group-hover:text-gold transition-colors">${property.title}</h3>
+                        <p class="text-sm text-gray-400 line-clamp-2 mb-6">${property.description}</p>
+                        <div class="flex justify-between items-center border-t border-white/5 pt-4">
+                            <div>
+                                <span class="text-xs text-gray-500 block">Price</span>
+                                <span class="text-lg font-bold text-gold">$${(property.price/1000000).toFixed(1)}M</span>
+                            </div>
+                            <button onclick="openPropertyDetails(${property.id})" class="text-xs font-semibold tracking-wide border border-gold text-gold px-4 py-2.5 hover:bg-gold hover:text-black transition-all duration-300">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Modal Functionality
+        function openPropertyDetails(id) {
+            const property = properties.find(p => p.id === id);
+            if (!property) return;
+
+            currentProperty = property;
+            currentImageIndex = 0;
+
+            document.getElementById("modalTitle").textContent = property.title;
+            document.getElementById("modalLocation").innerHTML = `<i class="fa-solid fa-location-dot text-gold mr-2"></i>${property.location}`;
+            document.getElementById("modalPrice").textContent = `$${property.price.toLocaleString()}`;
+            document.getElementById("modalBeds").textContent = property.beds;
+            document.getElementById("modalBaths").textContent = property.baths;
+            document.getElementById("modalArea").textContent = property.area;
+            document.getElementById("modalDescription").textContent = property.description;
+            
+            const categoryEl = document.getElementById("modalCategory");
+            if (property.category !== "Standard") {
+                categoryEl.textContent = property.category;
+                categoryEl.classList.remove("hidden");
+            } else {
+                categoryEl.classList.add("hidden");
+            }
+
+            renderSlider();
+            toggleModal();
+        }
+
+        function renderSlider() {
+            const slider = document.getElementById("sliderImages");
+            slider.innerHTML = "";
+            currentProperty.images.forEach((img, index) => {
+                const imgElement = document.createElement("img");
+                imgElement.src = img;
+                imgElement.className = `absolute w-full h-full object-cover rounded-2xl slider-img ${index === currentImageIndex ? 'opacity-100' : 'opacity-0'}`;
+                slider.appendChild(imgElement);
+            });
+        }
+
+        function nextImage() {
+            currentImageIndex = (currentImageIndex + 1) % currentProperty.images.length;
+            renderSlider();
+        }
+
+        function prevImage() {
+            currentImageIndex = (currentImageIndex - 1 + currentProperty.images.length) % currentProperty.images.length;
+            renderSlider();
+        }
+
+        function toggleModal() {
+            const modal = document.getElementById("propertyModal");
+            modal.classList.toggle("hidden");
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById("mobile-menu");
+            const icon = document.getElementById("menu-icon");
+            menu.classList.toggle("hidden");
+            
+            if (menu.classList.contains("hidden")) {
+                icon.className = "fa-solid fa-bars";
+            } else {
+                icon.className = "fa-solid fa-xmark";
+            }
+        }
+
+        // Filter Properties Function
+        function filterProperties() {
+            const loc = document.getElementById("filterLocation").value;
+            const price = document.getElementById("filterPrice").value;
+            const type = document.getElementById("filterType").value;
+
+            const filtered = properties.filter(p => {
+                let matchLoc = loc === "all" || p.location === loc;
+                
+                let matchPrice = true;
+                if (price !== "all") {
+                    const priceInM = p.price / 1000000;
+                    if (price === "1-3") matchPrice = priceInM >= 1 && priceInM <= 3;
+                    else if (price === "3-5") matchPrice = priceInM > 3 && priceInM <= 5;
+                    else if (price === "5+") matchPrice = priceInM > 5;
+                }
+
+                let matchType = type === "all" || p.type === type;
+                return matchLoc && matchPrice && matchType;
+            });
+
+            renderProperties(filtered);
+        }
+
+        // Action Handlers
+        function contactAgent() {
+            alert("Inquiry successfully sent to the broker. We will contact you within 24 hours!");
+            toggleModal();
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            alert("Thank you for contacting us. Your details have been submitted!");
+            event.target.reset();
+        }
+
+        function toggleSearchModal() {
+            document.getElementById("filterLocation").scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Sticky Navbar effect
+        window.addEventListener("scroll", () => {
+            const nav = document.getElementById("navbar");
+            if (window.scrollY > 50) {
+                nav.classList.add("bg-[#0a0b0e]/95");
+            } else {
+                nav.classList.remove("bg-[#0a0b0e]/95");
+            }
+        });
+
+        // Initialize
+        renderProperties(properties);
+    </script>
+    
+</body>
+</html>
